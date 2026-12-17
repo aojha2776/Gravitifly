@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>MIND MELT: 1S — Abhijeet Ojha</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    :root {
+      --ctrl-size: 68px;
+    }
+
+    body {
+      background: #07050a;
+      color: #f8f9fa;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      height: 100vh;
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    #introScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(255, 0, 110, 0.25) 0%, transparent 45%),
+        radial-gradient(circle at 80% 75%, rgba(0, 245, 212, 0.2) 0%, transparent 45%),
+        radial-gradient(circle at 50% 40%, #240c29 0%, #0d0714 60%, #050308 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    #introScreen.hidden,
+    #winScreen.hidden,
+    #ctrlPanel.hidden {
+      display: none !important;
+    }
+
+    .intro-box {
+      width: 100%;
+      max-width: 450px;
+      background: rgba(16, 10, 24, 0.94);
+      border: 2px solid #00f5d4;
+      border-radius: 24px;
+      padding: 26px 22px;
+      text-align: center;
+      box-shadow: 0 0 50px rgba(255, 0, 110, 0.35), 0 0 24px rgba(0, 245, 212, 0.25);
+      animation: introPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes introPop {
+      0% { transform: scale(0.75) translateY(20px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 0, 110, 0.22);
+      border: 1px solid #ff006e;
+      color: #ff70a6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .stylish-title {
+      font-size: 34px;
+      font-weight: 950;
+      letter-spacing: 2px;
+      line-height: 1.05;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #00f5d4, #ffbe0b, #ff006e, #00f5d4);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 3s linear infinite, glitchPulse 2.4s infinite;
+    }
+
+    @keyframes glitchPulse {
+      0%, 92%, 100% { transform: skewX(0deg); }
+      94% { transform: skewX(-7deg); }
+      96% { transform: skewX(7deg); }
+    }
+
+    .dev-showcase {
+      margin: 6px 0 14px;
+      padding: 12px 10px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, rgba(255, 190, 11, 0.12), rgba(131, 56, 236, 0.18));
+      border: 1px solid rgba(255, 190, 11, 0.45);
+    }
+
+    .dev-label {
+      font-size: 10px;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: #adb5bd;
+      margin-bottom: 3px;
+    }
+
+    .dev-name {
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1.5px;
+      background: linear-gradient(90deg, #ffbe0b, #fb5607, #ff006e, #ffbe0b);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: shineText 2.8s linear infinite;
+    }
+
+    @keyframes shineText {
+      to { background-position: 250% center; }
+    }
+
+    .desc {
+      font-size: 13px;
+      color: #ced4da;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .mode-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      flex: 1;
+      padding: 10px;
+      border-radius: 12px;
+      border: 2px solid #495057;
+      background: #18141f;
+      color: #dee2e6;
+      font-weight: 800;
+      font-size: 12px;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+    }
+
+    .mode-btn.active.normal {
+      border-color: #00f5d4;
+      background: rgba(0, 245, 212, 0.16);
+      color: #90e0ef;
+    }
+
+    .mode-btn.active.danger {
+      border-color: #ff006e;
+      background: rgba(255, 0, 110, 0.25);
+      color: #ff758f;
+    }
+
+    .start-cta {
+      position: relative;
+      z-index: 200;
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #00f5d4, #ffbe0b, #ff006e);
+      color: #090708;
+      font-size: 17px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
+      box-shadow: 0 8px 25px rgba(255, 0, 110, 0.35);
+    }
+
+    .start-cta:active {
+      transform: scale(0.96);
+    }
+
+    #winScreen {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 6, 10, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .hud {
+      width: 100%;
+      max-width: 1140px;
+      display: grid;
+      grid-template-columns: auto auto auto 1fr auto auto auto;
+      align-items: center;
+      gap: 6px;
+      background: #16121c;
+      border: 1.5px solid #342942;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .pill {
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: #231c2e;
+      white-space: nowrap;
+    }
+
+    #scorePill {
+      border: 1px solid #00f5d4;
+      color: #00f5d4;
+    }
+
+    #bestPill {
+      border: 1px solid #ffbe0b;
+      color: #ffbe0b;
+    }
+
+    #ctrlToggleBtn {
+      border: 1px solid #00f5d4;
+      background: rgba(0, 245, 212, 0.14);
+      color: #00f5d4;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    #dangerToggle {
+      border: 1px solid #ff006e;
+      background: rgba(255, 0, 110, 0.16);
+      color: #ff758f;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: 900;
+    }
+
+    #dangerToggle.on {
+      background: #ff006e;
+      color: #fff;
+    }
+
+    #statusMsg {
+      text-align: center;
+      color: #ffd166;
+      font-size: 11px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    #ctrlPanel {
+      position: fixed;
+      top: 52px;
+      right: 12px;
+      z-index: 80;
+      width: 270px;
+      background: rgba(20, 15, 30, 0.97);
+      border: 2px solid #00f5d4;
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      font-size: 12px;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-weight: 900;
+      color: #00f5d4;
+    }
+
+    .panel-close {
+      background: #2b213b;
+      color: #fff;
+      border: 1px solid #59417a;
+      border-radius: 6px;
+      padding: 2px 7px;
+      cursor: pointer;
+      font-weight: 800;
+    }
+
+    .ctrl-row {
+      margin-bottom: 10px;
+    }
+
+    .ctrl-row label {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 4px;
+      color: #dee2e6;
+      font-weight: 700;
+    }
+
+    .ctrl-row input[type="range"] {
+      width: 100%;
+      accent-color: #00f5d4;
+      cursor: pointer;
+    }
+
+    .panel-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .panel-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 8px;
+      border: 1px solid #59417a;
+      background: #231b30;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .panel-btn.danger-btn {
+      border-color: #ff006e;
+      color: #ff758f;
+    }
+
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 1140px;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0;
+      transition: transform 0.25s ease;
+    }
+
+    .stage-wrap.flip {
+      transform: rotate(180deg);
+    }
+
+    .stage-wrap.shake {
+      animation: hitShake 0.22s linear;
+    }
+
+    @keyframes hitShake {
+      0%, 100% { transform: translate(0, 0); }
+      25% { transform: translate(-9px, 6px); }
+      50% { transform: translate(9px, -6px); }
+      75% { transform: translate(-7px, -5px); }
+    }
+
+    canvas {
+      width: 100%;
+      max-height: 100%;
+      aspect-ratio: 16 / 9;
+      background: #1a1325;
+      border: 2.5px solid #4a3566;
+      border-radius: 12px;
+      display: block;
+    }
+
+    .dev-tag-corner {
+      position: absolute;
+      bottom: 8px;
+      right: 12px;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      color: rgba(255, 255, 255, 0.45);
+      pointer-events: none;
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 1140px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2px 4px 6px;
+    }
+
+    .controls.hidden {
+      display: none;
+    }
+
+    .move-group {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn {
+      width: var(--ctrl-size);
+      height: calc(var(--ctrl-size) * 0.8);
+      min-height: 44px;
+      border-radius: 14px;
+      border: 2px solid #59417a;
+      background: #1d1629;
+      color: #fff;
+      font-size: 22px;
+      font-weight: 900;
+      cursor: pointer;
+      touch-action: none;
+    }
+
+    .btn:active {
+      background: #ff006e;
+      border-color: #ffbe0b;
+      transform: scale(0.94);
+    }
+
+    .btn.jump {
+      width: calc(var(--ctrl-size) * 1.25);
+      background: #2b193d;
+      border-color: #ffbe0b;
+      color: #ffbe0b;
+    }
+
+    .btn.rst {
+      width: calc(var(--ctrl-size) * 0.72);
+      height: calc(var(--ctrl-size) * 0.72);
+      min-width: 42px;
+      min-height: 42px;
+      font-size: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="introScreen">
+    <div class="intro-box">
+      <div class="tag">20 MIND-MELTING LEVELS • INSTANT DOOR</div>
+      <div class="stylish-title">MIND MELT: 1S</div>
+      <div class="dev-showcase">
+        <div class="dev-label">Developer</div>
+        <div class="dev-name">ABHIJEET OJHA</div>
+      </div>
+      <p class="desc">
+        Reverse controls, gravity flips, fake traps aur mind-games se bachkar
+        <b>green door</b> mein enter karo.
+      </p>
+      <div class="mode-row">
+        <button id="modeNormal" type="button" class="mode-btn normal active" onclick="setDangerMode(false)">CHAOS NORMAL</button>
+        <button id="modeDanger" type="button" class="mode-btn danger" onclick="setDangerMode(true)">☠ DANGER MODE</button>
+      </div>
+      <button id="enterGameBtn" type="button" class="start-cta" onclick="startGame()">▶ MELT MY MIND</button>
+    </div>
+  </div>
+
+  <div id="winScreen" class="hidden">
+    <div class="intro-box">
+      <div class="tag">MIND SURVIVED ALL 20 LEVELS</div>
+      <div class="stylish-title">MIND MELT: 1S</div>
+      <div class="dev-name">ABHIJEET OJHA</div>
+      <p id="winSummary" class="desc" style="margin-top:12px;">Score: 0 | Best: 0 | Deaths: 0</p>
+      <button id="playAgainBtn" type="button" class="start-cta" onclick="restartFullGame()">↻ PLAY AGAIN</button>
+    </div>
+  </div>
+
+  <div class="hud">
+    <div id="lvlPill" class="pill">LVL 1/20</div>
+    <div id="scorePill" class="pill">⭐ 0</div>
+    <div id="bestPill" class="pill">🏆 0</div>
+    <div id="statusMsg">Green door open hai! Hidden traps se bachkar enter karo.</div>
+    <button id="ctrlToggleBtn" type="button" class="pill">🎛 CONTROLS</button>
+    <button id="dangerToggle" type="button" class="pill" onclick="setDangerMode(!dangerMode)">☠ DANGER: OFF</button>
+    <div id="deathPill" class="pill">💀 0</div>
+  </div>
+
+  <div id="ctrlPanel" class="hidden">
+    <div class="panel-head">
+      <span>CONTROLS SETTINGS</span>
+      <button id="closePanelBtn" type="button" class="panel-close">✕</button>
+    </div>
+
+    <div class="ctrl-row">
+      <label><span>Move Speed</span><span id="speedVal">4.5</span></label>
+      <input id="speedRange" type="range" min="3" max="9" step="0.5" value="4.5" />
+    </div>
+
+    <div class="ctrl-row">
+      <label><span>Jump Power</span><span id="jumpVal">11.8</span></label>
+      <input id="jumpRange" type="range" min="8" max="16" step="0.2" value="11.8" />
+    </div>
+
+    <div class="ctrl-row">
+      <label><span>Button Size</span><span id="sizeVal">68px</span></label>
+      <input id="sizeRange" type="range" min="44" max="92" step="2" value="68" />
+    </div>
+
+    <div class="panel-actions">
+      <button id="hideControlsBtn" type="button" class="panel-btn danger-btn">🙈 HIDE BUTTONS</button>
+      <button id="resetControlsBtn" type="button" class="panel-btn">↺ RESET</button>
+    </div>
+  </div>
+
+  <div id="stageWrap" class="stage-wrap">
+    <canvas id="gameCanvas" width="960" height="540"></canvas>
+    <div class="dev-tag-corner">DEV: ABHIJEET OJHA</div>
+  </div>
+
+  <div id="controlsBar" class="controls">
+    <div class="move-group">
+      <button id="btnLeft" type="button" class="btn">◀</button>
+      <button id="btnRight" type="button" class="btn">▶</button>
+    </div>
+    <button id="btnRestart" type="button" class="btn rst" title="Restart">↻</button>
+    <button id="btnJump" type="button" class="btn jump">▲ JUMP</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+    const stageWrap = document.getElementById("stageWrap");
+
+    const introScreen = document.getElementById("introScreen");
+    const winScreen = document.getElementById("winScreen");
+    const winSummary = document.getElementById("winSummary");
+
+    const lvlPill = document.getElementById("lvlPill");
+    const scorePill = document.getElementById("scorePill");
+    const bestPill = document.getElementById("bestPill");
+    const statusMsg = document.getElementById("statusMsg");
+    const deathPill = document.getElementById("deathPill");
+    const dangerToggle = document.getElementById("dangerToggle");
+
+    const ctrlToggleBtn = document.getElementById("ctrlToggleBtn");
+    const ctrlPanel = document.getElementById("ctrlPanel");
+    const closePanelBtn = document.getElementById("closePanelBtn");
+    const controlsBar = document.getElementById("controlsBar");
+    const hideControlsBtn = document.getElementById("hideControlsBtn");
+    const resetControlsBtn = document.getElementById("resetControlsBtn");
+
+    const speedRange = document.getElementById("speedRange");
+    const jumpRange = document.getElementById("jumpRange");
+    const sizeRange = document.getElementById("sizeRange");
+    const speedVal = document.getElementById("speedVal");
+    const jumpVal = document.getElementById("jumpVal");
+    const sizeVal = document.getElementById("sizeVal");
+
+    const modeNormalBtn = document.getElementById("modeNormal");
+    const modeDangerBtn = document.getElementById("modeDanger");
+
+    const btnLeft = document.getElementById("btnLeft");
+    const btnRight = document.getElementById("btnRight");
+    const btnJump = document.getElementById("btnJump");
+    const btnRestart = document.getElementById("btnRestart");
+
+    const TOTAL_LEVELS = 20;
+    const VIEW_W = canvas.width;
+    const VIEW_H = canvas.height;
+    const WORLD_WIDTH = 3000;
+    const BEST_KEY = "mind_melt_1s_best_score_v1";
+    const CTRL_KEY = "mind_melt_1s_ctrl_cfg_v1";
+
+    const DEFAULT_CTRL = {
+      hidden: false,
+      speed: 4.5,
+      jump: 11.8,
+      size: 68
+    };
+
+    let ctrlCfg = { ...DEFAULT_CTRL };
+    try {
+      const saved = JSON.parse(localStorage.getItem(CTRL_KEY) || "null");
+      if (saved) ctrlCfg = { ...DEFAULT_CTRL, ...saved };
+    } catch (_) {}
+
+    function applyCtrlCfg() {
+      document.documentElement.style.setProperty("--ctrl-size", `${ctrlCfg.size}px`);
+      controlsBar.classList.toggle("hidden", !!ctrlCfg.hidden);
+      hideControlsBtn.textContent = ctrlCfg.hidden ? "👁 SHOW BUTTONS" : "🙈 HIDE BUTTONS";
+      speedRange.value = ctrlCfg.speed;
+      jumpRange.value = ctrlCfg.jump;
+      sizeRange.value = ctrlCfg.size;
+      speedVal.textContent = Number(ctrlCfg.speed).toFixed(1);
+      jumpVal.textContent = Number(ctrlCfg.jump).toFixed(1);
+      sizeVal.textContent = `${ctrlCfg.size}px`;
+      try { localStorage.setItem(CTRL_KEY, JSON.stringify(ctrlCfg)); } catch (_) {}
+    }
+
+    applyCtrlCfg();
+
+    let gameStarted = false;
+    let dangerMode = false;
+    let currentLevel = 0;
+    let score = 0;
+    let bestScore = Number((() => {
+      try { return localStorage.getItem(BEST_KEY); } catch (_) { return 0; }
+    })() || 0);
+    let deaths = 0;
+    let lastTime = performance.now();
+    let secondAccumulator = 0;
+    let secondTickCount = 0;
+    let camX = 0;
+    let animClock = 0;
+
+    const input = { left: false, right: false, jump: false };
+
+    let state = {
+      spawn: { x: 50, y: 388 },
+      player: { x: 50, y: 388, w: 30, h: 38, vx: 0, vy: 0, grounded: false, tilt: 0, trail: [] },
+      door: { x: WORLD_WIDTH - 135, y: 360, w: 46, h: 66 },
+      doorOpen: true,
+      platforms: [],
+      spikes: [],
+      hazards: [],
+      fakeDoors: [],
+      coins: [],
+      checkpoints: [],
+      popups: [],
+      reverse: false,
+      gravity: 1,
+      flipped: false,
+      dead: false,
+      levelWon: false
+    };
+
+    bestPill.textContent = `🏆 ${bestScore}`;
+
+    function syncHighScore() {
+      if (score > bestScore) {
+        bestScore = score;
+        try { localStorage.setItem(BEST_KEY, String(bestScore)); } catch (_) {}
+      }
+      scorePill.textContent = `⭐ ${score}`;
+      bestPill.textContent = `🏆 ${bestScore}`;
+    }
+
+    window.setDangerMode = function (enabled) {
+      dangerMode = !!enabled;
+      modeNormalBtn.classList.toggle("active", !dangerMode);
+      modeDangerBtn.classList.toggle("active", dangerMode);
+      dangerToggle.classList.toggle("on", dangerMode);
+      dangerToggle.textContent = dangerMode ? "☠ DANGER: ON" : "☠ DANGER: OFF";
+    };
+
+    window.startGame = function () {
+      gameStarted = true;
+      introScreen.classList.add("hidden");
+      introScreen.style.display = "none";
+      winScreen.classList.add("hidden");
+      winScreen.style.display = "none";
+      score = 0;
+      deaths = 0;
+      deathPill.textContent = "💀 0";
+      syncHighScore();
+      buildLevel(0, false);
+    };
+
+    window.restartFullGame = function () {
+      winScreen.classList.add("hidden");
+      winScreen.style.display = "none";
+      score = 0;
+      deaths = 0;
+      deathPill.textContent = "💀 0";
+      state.flipped = false;
+      stageWrap.classList.remove("flip");
+      syncHighScore();
+      buildLevel(0, false);
+    };
+
+    let audioCtx = null;
+    function beep(freq, type, dur, vol = 0.12) {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (!audioCtx) return;
+      try {
+        const o = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        o.type = type;
+        o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        g.gain.setValueAtTime(vol, audioCtx.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+        o.connect(g);
+        g.connect(audioCtx.destination);
+        o.start();
+        o.stop(audioCtx.currentTime + dur);
+      } catch (_) {}
+    }
+
+    const sfxJump = () => beep(420, "square", 0.1, 0.08);
+    const sfxCoin = () => { beep(740, "sine", 0.08, 0.12); setTimeout(() => beep(1046, "sine", 0.11, 0.12), 60); };
+    const sfxCheckpoint = () => { beep(523, "triangle", 0.09, 0.13); setTimeout(() => beep(659, "triangle", 0.09, 0.13), 75); setTimeout(() => beep(784, "triangle", 0.14, 0.14), 150); };
+    const sfxTwist = () => { beep(190, "sawtooth", 0.14, 0.12); setTimeout(() => beep(120, "sawtooth", 0.14, 0.12), 70); };
+    const sfxDeath = () => { beep(110, "sawtooth", 0.28, 0.18); setTimeout(() => beep(65, "square", 0.25, 0.16), 110); };
+    const sfxEnter = () => { beep(440, "sine", 0.1, 0.15); setTimeout(() => beep(660, "sine", 0.12, 0.15), 90); setTimeout(() => beep(990, "sine", 0.2, 0.16), 180); };
+
+    function addScore(pts, x, y, label = "") {
+      const mult = (state.reverse || state.flipped || state.gravity === -1 || dangerMode) ? 2 : 1;
+      const gained = pts * mult;
+      score += gained;
+      syncHighScore();
+      state.popups.push({
+        x,
+        y,
+        text: label || `+${gained}${mult > 1 ? " (2x)" : ""}`,
+        life: 0.9,
+        color: mult > 1 ? "#ffbe0b" : "#00f5d4"
+      });
+    }
+
+    function buildLevel(idx, keepCheckpoint = false) {
+      currentLevel = idx;
+      const lvlNum = idx + 1;
+      const floorY = VIEW_H - 114;
+      const ceilH = 38;
+      const altShift = (lvlNum % 3) * 18;
+
+      const platforms = [
+        { x: 0, y: 0, w: WORLD_WIDTH, h: ceilH, type: "solid" },
+        { x: 0, y: floorY, w: 660 - altShift, h: 120, type: "solid" },
+        { x: 760 - altShift, y: floorY, w: 660, h: 120, type: "solid" },
+        { x: 1530, y: floorY, w: 650 + altShift, h: 120, type: "solid" },
+        { x: 2290, y: floorY, w: WORLD_WIDTH - 2290, h: 120, type: "solid" },
+        { x: 340, y: floorY - 82, w: 130, h: 18, type: "moving", baseX: 340, baseY: floorY - 82, rangeX: 70, speed: 1.8 + lvlNum * 0.08 },
+        { x: 1020, y: floorY - 96, w: 140, h: 18, type: "moving", baseX: 1020, baseY: floorY - 96, rangeX: 85, speed: 2.0 + lvlNum * 0.09 },
+        { x: 1820, y: floorY - 88, w: 140, h: 18, type: "moving", baseX: 1820, baseY: floorY - 88, rangeX: 80, speed: 2.2 + lvlNum * 0.08 },
+        { x: 2480, y: floorY - 84, w: 130, h: 18, type: "solid" }
+      ];
+
+      const spikes = [
+        { x: 520, y: floorY - 20, w: 36, h: 20, hidden: lvlNum % 2 === 0, triggered: false },
+        { x: 1240, y: floorY - 20, w: 42, h: 20, hidden: lvlNum % 3 === 0, triggered: false },
+        { x: 1990, y: floorY - 20, w: 42, h: 20, hidden: false, triggered: true },
+        { x: 2680, y: floorY - 20, w: 36, h: 20, hidden: lvlNum >= 5, triggered: false }
+      ];
+
+      const hazards = [
+        { x: 880, y: floorY - 28, w: 28, h: 28, vx: (dangerMode ? 3.2 : 2.1) + lvlNum * 0.08, minX: 790, maxX: 1360 },
+        { x: 1680, y: floorY - 28, w: 28, h: 28, vx: -(dangerMode ? 3.5 : 2.3) - lvlNum * 0.08, minX: 1560, maxX: 2130 }
+      ];
+
+      const fakeDoors = [
+        { x: 1180, y: floorY - 66, w: 46, h: 66, bait: true }
+      ];
+
+      const coins = [
+        { x: 405, y: floorY - 122, r: 10, collected: false },
+        { x: 1090, y: floorY - 136, r: 10, collected: false },
+        { x: 1890, y: floorY - 128, r: 10, collected: false },
+        { x: 2545, y: floorY - 124, r: 10, collected: false }
+      ];
+
+      const checkpoints = [
+        { x: 1470, y: floorY - 46, w: 24, h: 46, reached: false }
+      ];
+
+      const spawnX = keepCheckpoint && checkpoints[0]?.reached ? checkpoints[0].x + 20 : 50;
+      const spawnY = floorY - 38;
+
+      state = {
+        spawn: { x: 50, y: floorY - 38 },
+        player: { x: spawnX, y: spawnY, w: 30, h: 38, vx: 0, vy: 0, grounded: false, tilt: 0, trail: [] },
+        door: { x: WORLD_WIDTH - 135, y: floorY - 66, w: 46, h: 66 },
+        doorOpen: true,
+        platforms,
+        spikes,
+        hazards,
+        fakeDoors,
+        coins,
+        checkpoints,
+        popups: [],
+        reverse: false,
+        gravity: 1,
+        flipped: false,
+        dead: false,
+        levelWon: false
+      };
+
+      camX = Math.max(0, Math.min(WORLD_WIDTH - VIEW_W, state.player.x - VIEW_W * 0.3));
+      lvlPill.textContent = `LVL ${lvlNum}/${TOTAL_LEVELS}`;
+      statusMsg.textContent = `Level ${lvlNum}: Green door tak pahuncho! Fake door aur traps se bachna.`;
+    }
+
+    function killPlayer(reason = "Trap hit!") {
+      if (state.dead || state.levelWon) return;
+      state.dead = true;
+      deaths += 1;
+      deathPill.textContent = `💀 ${deaths}`;
+      sfxDeath();
+      stageWrap.classList.add("shake");
+      setTimeout(() => stageWrap.classList.remove("shake"), 240);
+      statusMsg.textContent = `${reason} Respawning...`;
+
+      setTimeout(() => {
+        buildLevel(currentLevel, true);
+      }, 420);
+    }
+
+    function rectsOverlap(a, b) {
+      return a.x < b.x + b.w && a.x + a.w > b.x && a.y < b.y + b.h && a.y + a.h > b.y;
+    }
+
+    function applySecondTwist() {
+      secondTickCount += 1;
+      if (!gameStarted || state.dead || state.levelWon) return;
+
+      const pattern = (currentLevel + secondTickCount) % 4;
+      if (pattern === 1 && currentLevel >= 1) {
+        state.reverse = !state.reverse;
+        sfxTwist();
+        statusMsg.textContent = state.reverse ? "⚠ CONTROLS REVERSED! Left/Right ulta hai!" : "Controls normal ho gaye!";
+      } else if (pattern === 2 && currentLevel >= 2) {
+        state.flipped = !state.flipped;
+        stageWrap.classList.toggle("flip", state.flipped);
+        sfxTwist();
+        statusMsg.textContent = state.flipped ? "🔄 SCREEN FLIPPED! Mind melt!" : "Screen seedha ho gaya!";
+      } else if (pattern === 3 && currentLevel >= 3) {
+        state.gravity = state.gravity === 1 ? -1 : 1;
+        sfxTwist();
+        statusMsg.textContent = state.gravity === -1 ? "⬆ GRAVITY FLIPPED UP!" : "⬇ GRAVITY NORMAL!";
+      }
+    }
+
+    function update(dt) {
+      animClock += dt;
+
+      for (let i = state.popups.length - 1; i >= 0; i--) {
+        const p = state.popups[i];
+        p.y -= 36 * dt;
+        p.life -= dt;
+        if (p.life <= 0) state.popups.splice(i, 1);
+      }
+
+      if (!gameStarted || state.dead || state.levelWon) return;
+
+      secondAccumulator += dt;
+      if (secondAccumulator >= 1) {
+        secondAccumulator -= 1;
+        applySecondTwist();
+      }
+
+      for (const plat of state.platforms) {
+        if (plat.type === "moving") {
+          const prevX = plat.x;
+          plat.x = plat.baseX + Math.sin(animClock * plat.speed) * plat.rangeX;
+          plat.dx = plat.x - prevX;
+        }
+      }
+
+      for (const hz of state.hazards) {
+        hz.x += hz.vx * dt * 60;
+        if (hz.x <= hz.minX) {
+          hz.x = hz.minX;
+          hz.vx = Math.abs(hz.vx);
+        } else if (hz.x + hz.w >= hz.maxX) {
+          hz.x = hz.maxX - hz.w;
+          hz.vx = -Math.abs(hz.vx);
+        }
+      }
+
+      const p = state.player;
+      let moveDir = 0;
+      if (input.left) moveDir -= 1;
+      if (input.right) moveDir += 1;
+      if (state.reverse) moveDir *= -1;
+
+      const speed = Number(ctrlCfg.speed) * (dangerMode ? 1.15 : 1);
+      p.vx = moveDir * speed;
+      p.tilt += (moveDir * 0.16 - p.tilt) * Math.min(1, dt * 14);
+
+      if (input.jump && p.grounded) {
+        p.vy = -Number(ctrlCfg.jump) * state.gravity;
+        p.grounded = false;
+        input.jump = false;
+        sfxJump();
+      }
+
+      const gravForce = (dangerMode ? 0.66 : 0.56) * state.gravity;
+      p.vy += gravForce * dt * 60;
+      p.vy = Math.max(-18, Math.min(18, p.vy));
+
+      p.x += p.vx * dt * 60;
+      p.x = Math.max(0, Math.min(WORLD_WIDTH - p.w, p.x));
+
+      for (const plat of state.platforms) {
+        if (plat.type === "moving" && p.grounded && Math.abs((p.y + p.h) - plat.y) <= 4 && p.x + p.w > plat.x && p.x < plat.x + plat.w) {
+          p.x += plat.dx || 0;
+        }
+        if (rectsOverlap(p, plat)) {
+          if (p.vx > 0) p.x = plat.x - p.w;
+          else if (p.vx < 0) p.x = plat.x + plat.w;
+        }
+      }
+
+      p.y += p.vy * dt * 60;
+      p.grounded = false;
+
+      for (const plat of state.platforms) {
+        if (rectsOverlap(p, plat)) {
+          if (state.gravity === 1) {
+            if (p.vy >= 0) {
+              p.y = plat.y - p.h;
+              p.vy = 0;
+              p.grounded = true;
+            } else if (p.vy < 0) {
+              p.y = plat.y + plat.h;
+              p.vy = 0;
+            }
+          } else {
+            if (p.vy <= 0) {
+              p.y = plat.y + plat.h;
+              p.vy = 0;
+              p.grounded = true;
+            } else if (p.vy > 0) {
+              p.y = plat.y - p.h;
+              p.vy = 0;
+            }
+          }
+        }
+      }
+
+      if (p.y > VIEW_H + 80 || p.y < -120) {
+        killPlayer("Pit mein gir gaye!");
+        return;
+      }
+
+      p.trail.push({ x: p.x + p.w / 2, y: p.y + p.h / 2, alpha: 0.45 });
+      if (p.trail.length > 10) p.trail.shift();
+      for (const tr of p.trail) tr.alpha *= 0.88;
+
+      for (const sp of state.spikes) {
+        if (sp.hidden && !sp.triggered && Math.abs((p.x + p.w / 2) - (sp.x + sp.w / 2)) < 95) {
+          sp.triggered = true;
+          sp.hidden = false;
+        }
+        if (!sp.hidden && rectsOverlap(p, sp)) {
+          killPlayer("Spike trap lag gaya!");
+          return;
+        }
+      }
+
+      for (const hz of state.hazards) {
+        if (rectsOverlap(p, hz)) {
+          killPlayer("Patrolling hazard se takra gaye!");
+          return;
+        }
+      }
+
+      for (const fd of state.fakeDoors) {
+        if (rectsOverlap(p, fd)) {
+          killPlayer("Fake door trap tha!");
+          return;
+        }
+      }
+
+      for (const c of state.coins) {
+        if (!c.collected) {
+          const dx = (p.x + p.w / 2) - c.x;
+          const dy = (p.y + p.h / 2) - c.y;
+          if (dx * dx + dy * dy <= (c.r + 18) * (c.r + 18)) {
+            c.collected = true;
+            sfxCoin();
+            addScore(50, c.x, c.y - 10);
+          }
+        }
+      }
+
+      for (const cp of state.checkpoints) {
+        if (!cp.reached && rectsOverlap(p, cp)) {
+          cp.reached = true;
+          sfxCheckpoint();
+          addScore(100, cp.x, cp.y - 15, "CHECKPOINT +100");
+        }
+      }
+
+      if (state.doorOpen && rectsOverlap(p, state.door)) {
+        state.levelWon = true;
+        sfxEnter();
+        addScore(200, state.door.x, state.door.y - 15, "LEVEL CLEAR +200");
+        if (currentLevel + 1 >= TOTAL_LEVELS) {
+          winSummary.textContent = `Score: ${score} | Best: ${bestScore} | Deaths: ${deaths}`;
+          winScreen.classList.remove("hidden");
+          winScreen.style.display = "flex";
+        } else {
+          setTimeout(() => {
+            buildLevel(currentLevel + 1, false);
+          }, 350);
+        }
+      }
+
+      const targetCam = Math.max(0, Math.min(WORLD_WIDTH - VIEW_W, p.x - VIEW_W * 0.32));
+      camX += (targetCam - camX) * Math.min(1, dt * 8);
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+      ctx.save();
+      ctx.translate(-camX, 0);
+
+      for (let gx = 0; gx < WORLD_WIDTH; gx += 120) {
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(gx, 0);
+        ctx.lineTo(gx, VIEW_H);
+        ctx.stroke();
+      }
+
+      for (const plat of state.platforms) {
+        ctx.fillStyle = plat.type === "moving" ? "#3a2359" : "#2b1f3d";
+        ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
+        ctx.strokeStyle = plat.type === "moving" ? "#00f5d4" : "#6c4b99";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(plat.x, plat.y, plat.w, plat.h);
+      }
+
+      for (const cp of state.checkpoints) {
+        ctx.fillStyle = cp.reached ? "#00f5d4" : "#6c757d";
+        ctx.fillRect(cp.x, cp.y, 6, cp.h);
+        ctx.beginPath();
+        ctx.moveTo(cp.x + 6, cp.y);
+        ctx.lineTo(cp.x + 24, cp.y + 10);
+        ctx.lineTo(cp.x + 6, cp.y + 20);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      for (const fd of state.fakeDoors) {
+        ctx.fillStyle = "#2ecc71";
+        ctx.fillRect(fd.x, fd.y, fd.w, fd.h);
+        ctx.strokeStyle = "#a8ff78";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(fd.x, fd.y, fd.w, fd.h);
+      }
+
+      ctx.fillStyle = "#06d6a0";
+      ctx.fillRect(state.door.x, state.door.y, state.door.w, state.door.h);
+      ctx.strokeStyle = "#b8f2e6";
+      ctx.lineWidth = 3;
+      ctx.strokeRect(state.door.x, state.door.y, state.door.w, state.door.h);
+      ctx.fillStyle = "#073b4c";
+      ctx.beginPath();
+      ctx.arc(state.door.x + state.door.w - 9, state.door.y + state.door.h / 2, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      for (const c of state.coins) {
+        if (c.collected) continue;
+        ctx.fillStyle = "#ffbe0b";
+        ctx.beginPath();
+        ctx.arc(c.x, c.y + Math.sin(animClock * 5 + c.x) * 3, c.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const sp of state.spikes) {
+        if (sp.hidden) continue;
+        ctx.fillStyle = "#ff006e";
+        const teeth = 3;
+        const step = sp.w / teeth;
+        for (let i = 0; i < teeth; i++) {
+          ctx.beginPath();
+          ctx.moveTo(sp.x + i * step, sp.y + sp.h);
+          ctx.lineTo(sp.x + i * step + step / 2, sp.y);
+          ctx.lineTo(sp.x + (i + 1) * step, sp.y + sp.h);
+          ctx.closePath();
+          ctx.fill();
+        }
+      }
+
+      for (const hz of state.hazards) {
+        ctx.fillStyle = "#fb5607";
+        ctx.beginPath();
+        ctx.arc(hz.x + hz.w / 2, hz.y + hz.h / 2, hz.w / 2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      const p = state.player;
+      for (const tr of p.trail) {
+        ctx.fillStyle = `rgba(0, 245, 212, ${tr.alpha * 0.35})`;
+        ctx.fillRect(tr.x - 10, tr.y - 12, 20, 24);
+      }
+
+      ctx.save();
+      ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
+      ctx.rotate(p.tilt);
+      ctx.fillStyle = "#00f5d4";
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.fillStyle = "#07050a";
+      ctx.fillRect(-6, -8, 4, 5);
+      ctx.fillRect(3, -8, 4, 5);
+      ctx.restore();
+
+      for (const pop of state.popups) {
+        ctx.globalAlpha = Math.max(0, Math.min(1, pop.life));
+        ctx.fillStyle = pop.color;
+        ctx.font = "bold 14px system-ui, sans-serif";
+        ctx.fillText(pop.text, pop.x, pop.y);
+        ctx.globalAlpha = 1;
+      }
+
+      ctx.restore();
+    }
+
+    function loop(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+      update(dt);
+      draw();
+      requestAnimationFrame(loop);
+    }
+
+    ctrlToggleBtn.addEventListener("click", () => {
+      ctrlPanel.classList.toggle("hidden");
+    });
+
+    closePanelBtn.addEventListener("click", () => {
+      ctrlPanel.classList.add("hidden");
+    });
+
+    speedRange.addEventListener("input", () => {
+      ctrlCfg.speed = Number(speedRange.value);
+      applyCtrlCfg();
+    });
+
+    jumpRange.addEventListener("input", () => {
+      ctrlCfg.jump = Number(jumpRange.value);
+      applyCtrlCfg();
+    });
+
+    sizeRange.addEventListener("input", () => {
+      ctrlCfg.size = Number(sizeRange.value);
+      applyCtrlCfg();
+    });
+
+    hideControlsBtn.addEventListener("click", () => {
+      ctrlCfg.hidden = !ctrlCfg.hidden;
+      applyCtrlCfg();
+    });
+
+    resetControlsBtn.addEventListener("click", () => {
+      ctrlCfg = { ...DEFAULT_CTRL };
+      applyCtrlCfg();
+    });
+
+    function bindHold(btn, key) {
+      const down = (e) => { e.preventDefault(); input[key] = true; };
+      const up = (e) => { e.preventDefault(); input[key] = false; };
+      btn.addEventListener("pointerdown", down);
+      btn.addEventListener("pointerup", up);
+      btn.addEventListener("pointerleave", up);
+      btn.addEventListener("pointercancel", up);
+    }
+
+    bindHold(btnLeft, "left");
+    bindHold(btnRight, "right");
+
+    btnJump.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      input.jump = true;
+    });
+
+    btnRestart.addEventListener("click", () => {
+      if (!gameStarted) return;
+      state.flipped = false;
+      stageWrap.classList.remove("flip");
+      buildLevel(currentLevel, false);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") input.left = true;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") input.right = true;
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W" || e.code === "Space") {
+        input.jump = true;
+      }
+      if (e.key === "r" || e.key === "R") {
+        if (gameStarted) buildLevel(currentLevel, false);
+      }
+    });
+
+    window.addEventListener("keyup", (e) => {
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") input.left = false;
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") input.right = false;
+    });
+
+    buildLevel(0, false);
+    requestAnimationFrame(loop);
+  </script>
+</body>
+</html>

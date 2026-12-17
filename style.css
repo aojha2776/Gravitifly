@@ -1,0 +1,244 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+body {
+  background: #0f0c0a;
+  color: #f8edeb;
+  font-family: system-ui, -apple-system, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  height: 100vh;
+  overflow: hidden;
+  padding: 8px;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(circle at center, #261a14 0%, #0b0908 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 16px;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.card {
+  background: #1c1512;
+  border: 2px solid #ff9f1c;
+  border-radius: 18px;
+  padding: 26px 24px;
+  max-width: 420px;
+  width: 100%;
+  text-align: center;
+  box-shadow: 0 0 35px rgba(255, 159, 28, 0.25);
+  animation: popIn 0.35s ease;
+}
+
+@keyframes popIn {
+  from { transform: scale(0.88); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.badge {
+  display: inline-block;
+  background: #ff9f1c;
+  color: #140f0c;
+  font-weight: 800;
+  font-size: 11px;
+  letter-spacing: 1px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.game-title {
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  color: #ffffff;
+  text-shadow: 0 3px 0 #e76f51;
+}
+
+.tagline {
+  color: #cbbba8;
+  font-size: 14px;
+  margin: 8px 0 18px;
+}
+
+.dev-box {
+  background: #120d0b;
+  border: 1px dashed #6b5344;
+  border-radius: 12px;
+  padding: 10px 14px;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dev-box span {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  color: #a89888;
+}
+
+.dev-box strong {
+  font-size: 20px;
+  color: #ffb703;
+  letter-spacing: 0.5px;
+}
+
+.play-btn {
+  width: 100%;
+  padding: 14px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ff9f1c, #e76f51);
+  color: #120d0b;
+  font-size: 17px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.play-btn:active {
+  transform: scale(0.96);
+}
+
+.hud {
+  width: 100%;
+  max-width: 840px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  background: #1e1815;
+  border: 2px solid #4a3b31;
+  border-radius: 10px;
+  padding: 7px 10px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+#timerText {
+  background: #2e1d15;
+  border: 1px solid #ff9f1c;
+  color: #ff9f1c;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+#timerText.unlocked {
+  background: #1b4332;
+  border-color: #52b788;
+  color: #b7e4c7;
+}
+
+#hintText {
+  color: #ffb703;
+  text-align: center;
+  flex: 1;
+}
+
+.canvas-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 840px;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 6px 0;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.canvas-wrap.spin-180 {
+  transform: rotate(180deg);
+}
+
+.canvas-wrap.shake {
+  animation: shakeAnim 0.28s;
+}
+
+@keyframes shakeAnim {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-8px, 5px); }
+  50% { transform: translate(8px, -5px); }
+  75% { transform: translate(-6px, -4px); }
+}
+
+canvas {
+  width: 100%;
+  max-height: 100%;
+  aspect-ratio: 16 / 9;
+  background: #d9a066;
+  border: 3px solid #4a321f;
+  border-radius: 10px;
+  display: block;
+}
+
+.watermark {
+  position: absolute;
+  bottom: 10px;
+  right: 14px;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgba(43, 29, 20, 0.65);
+  pointer-events: none;
+}
+
+.controls {
+  width: 100%;
+  max-width: 840px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 6px 8px;
+}
+
+.left-btns {
+  display: flex;
+  gap: 14px;
+}
+
+.ctrl-btn {
+  width: 70px;
+  height: 58px;
+  border-radius: 14px;
+  border: 2px solid #6b5344;
+  background: #261e19;
+  color: #fff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.ctrl-btn:active {
+  background: #e76f51;
+  transform: scale(0.93);
+}
+
+.jump-btn {
+  width: 84px;
+  background: #362921;
+}
+
+.small-btn {
+  width: 48px;
+  height: 48px;
+  font-size: 20px;
+}
