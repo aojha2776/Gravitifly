@@ -14,7 +14,7 @@
     }
 
     :root {
-      --ctrl-size: 52px;
+      --ctrl-size: 56px;
     }
 
     html, body {
@@ -22,8 +22,8 @@
       height: 100%;
       height: 100dvh;
       overflow: hidden;
-      background: #07050a;
-      color: #f8f9fa;
+      background: #050204;
+      color: #f4ecee;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
     }
 
@@ -32,8 +32,20 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 6px 8px calc(14px + env(safe-area-inset-bottom));
+      padding: 6px 8px calc(16px + env(safe-area-inset-bottom));
       gap: 6px;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(120, 10, 24, 0.22) 0%, rgba(14, 5, 9, 0.85) 55%, #030102 100%);
+    }
+
+    /* HORROR VIGNETTE OVERLAY */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+      box-shadow: inset 0 0 95px rgba(0, 0, 0, 0.92), inset 0 0 28px rgba(130, 0, 20, 0.25);
     }
 
     #introScreen {
@@ -41,13 +53,14 @@
       inset: 0;
       z-index: 100;
       background:
-        radial-gradient(circle at 20% 20%, rgba(255, 0, 110, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 80% 75%, rgba(0, 245, 212, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 50% 40%, #240c29 0%, #0d0714 60%, #050308 100%);
+        radial-gradient(circle at 25% 20%, rgba(160, 0, 32, 0.32) 0%, transparent 48%),
+        radial-gradient(circle at 80% 78%, rgba(65, 10, 20, 0.35) 0%, transparent 50%),
+        radial-gradient(circle at 50% 40%, #1c070c 0%, #090305 65%, #030102 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      padding: 16px;
+      overflow-y: auto;
     }
 
     #introScreen.hidden,
@@ -59,17 +72,17 @@
     .intro-box {
       width: 100%;
       max-width: 450px;
-      background: rgba(16, 10, 24, 0.94);
-      border: 2px solid #00f5d4;
-      border-radius: 24px;
-      padding: 26px 22px;
+      background: rgba(14, 6, 9, 0.96);
+      border: 2px solid #9e1b2e;
+      border-radius: 22px;
+      padding: 22px 20px;
       text-align: center;
-      box-shadow: 0 0 50px rgba(255, 0, 110, 0.35), 0 0 24px rgba(0, 245, 212, 0.25);
+      box-shadow: 0 0 45px rgba(158, 27, 46, 0.35), inset 0 0 24px rgba(0, 0, 0, 0.8);
       animation: introPop 0.45s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     @keyframes introPop {
-      0% { transform: scale(0.75) translateY(20px); opacity: 0; }
+      0% { transform: scale(0.8) translateY(18px); opacity: 0; }
       100% { transform: scale(1) translateY(0); opacity: 1; }
     }
 
@@ -77,61 +90,61 @@
       display: inline-block;
       padding: 4px 12px;
       border-radius: 999px;
-      background: rgba(255, 0, 110, 0.22);
-      border: 1px solid #ff006e;
-      color: #ff70a6;
-      font-size: 11px;
+      background: rgba(158, 27, 46, 0.24);
+      border: 1px solid #d62839;
+      color: #ff8fa3;
+      font-size: 10px;
       font-weight: 800;
-      letter-spacing: 1.5px;
+      letter-spacing: 1.4px;
       text-transform: uppercase;
       margin-bottom: 10px;
     }
 
     .stylish-title {
-      font-size: 34px;
+      font-size: 32px;
       font-weight: 950;
       letter-spacing: 2px;
       line-height: 1.05;
       margin-bottom: 12px;
       text-transform: uppercase;
-      background: linear-gradient(90deg, #00f5d4, #ffbe0b, #ff006e, #00f5d4);
+      background: linear-gradient(90deg, #ff4d6d, #e63946, #ffb703, #ff4d6d);
       background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shineText 3s linear infinite, glitchPulse 2.4s infinite;
+      animation: shineText 3.5s linear infinite, glitchPulse 2.6s infinite;
     }
 
     @keyframes glitchPulse {
       0%, 92%, 100% { transform: skewX(0deg); }
-      94% { transform: skewX(-7deg); }
-      96% { transform: skewX(7deg); }
+      94% { transform: skewX(-6deg); }
+      96% { transform: skewX(6deg); }
     }
 
     .dev-showcase {
-      margin: 6px 0 14px;
-      padding: 12px 10px;
-      border-radius: 16px;
-      background: linear-gradient(135deg, rgba(255, 190, 11, 0.12), rgba(131, 56, 236, 0.18));
-      border: 1px solid rgba(255, 190, 11, 0.45);
+      margin: 6px 0 12px;
+      padding: 10px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(120, 12, 24, 0.25), rgba(25, 8, 12, 0.7));
+      border: 1px solid rgba(230, 57, 70, 0.45);
     }
 
     .dev-label {
       font-size: 10px;
       letter-spacing: 2.5px;
       text-transform: uppercase;
-      color: #adb5bd;
-      margin-bottom: 3px;
+      color: #b59ea4;
+      margin-bottom: 2px;
     }
 
     .dev-name {
-      font-size: 24px;
+      font-size: 22px;
       font-weight: 900;
       letter-spacing: 1.5px;
-      background: linear-gradient(90deg, #ffbe0b, #fb5607, #ff006e, #ffbe0b);
+      background: linear-gradient(90deg, #ffb703, #fb5607, #ff4d6d, #ffb703);
       background-size: 250% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: shineText 2.8s linear infinite;
+      animation: shineText 3s linear infinite;
     }
 
     @keyframes shineText {
@@ -140,24 +153,24 @@
 
     .desc {
       font-size: 13px;
-      color: #ced4da;
+      color: #d6c5c9;
       line-height: 1.45;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .mode-row {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .mode-btn {
       flex: 1;
       padding: 10px;
       border-radius: 12px;
-      border: 2px solid #495057;
-      background: #18141f;
-      color: #dee2e6;
+      border: 2px solid #4a252d;
+      background: #14080b;
+      color: #d8c7cb;
       font-weight: 800;
       font-size: 12px;
       cursor: pointer;
@@ -166,33 +179,33 @@
     }
 
     .mode-btn.active.normal {
-      border-color: #00f5d4;
-      background: rgba(0, 245, 212, 0.16);
-      color: #90e0ef;
+      border-color: #38b000;
+      background: rgba(56, 176, 0, 0.16);
+      color: #b7e4c7;
     }
 
     .mode-btn.active.danger {
-      border-color: #ff006e;
-      background: rgba(255, 0, 110, 0.25);
-      color: #ff758f;
+      border-color: #ff2a55;
+      background: rgba(255, 42, 85, 0.24);
+      color: #ff8fa3;
     }
 
     .start-cta {
       position: relative;
       z-index: 200;
       width: 100%;
-      padding: 15px;
+      padding: 14px;
       border: none;
       border-radius: 14px;
-      background: linear-gradient(135deg, #00f5d4, #ffbe0b, #ff006e);
-      color: #090708;
-      font-size: 17px;
+      background: linear-gradient(135deg, #c9184a, #ff758f, #ffb703);
+      color: #090305;
+      font-size: 16px;
       font-weight: 900;
       letter-spacing: 1px;
       cursor: pointer;
       pointer-events: auto;
       touch-action: manipulation;
-      box-shadow: 0 8px 25px rgba(255, 0, 110, 0.35);
+      box-shadow: 0 8px 25px rgba(201, 24, 74, 0.4);
     }
 
     .start-cta:active {
@@ -203,7 +216,7 @@
       position: fixed;
       inset: 0;
       z-index: 90;
-      background: rgba(8, 6, 10, 0.95);
+      background: rgba(6, 2, 4, 0.96);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -211,16 +224,18 @@
     }
 
     .hud {
+      position: relative;
+      z-index: 20;
       flex-shrink: 0;
       width: 100%;
-      max-width: 1140px;
+      max-width: 1240px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      background: #16121c;
-      border: 1.5px solid #342942;
+      background: rgba(18, 7, 11, 0.92);
+      border: 1.5px solid #591824;
       border-radius: 10px;
       padding: 5px 6px;
       font-size: 10px;
@@ -230,46 +245,46 @@
     .pill {
       padding: 4px 6px;
       border-radius: 7px;
-      background: #231c2e;
+      background: #240c12;
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     #scorePill {
-      border: 1px solid #00f5d4;
-      color: #00f5d4;
+      border: 1px solid #ff4d6d;
+      color: #ff8fa3;
     }
 
     #bestPill {
-      border: 1px solid #ffbe0b;
-      color: #ffbe0b;
+      border: 1px solid #ffb703;
+      color: #ffd166;
     }
 
     #ctrlToggleBtn {
-      border: 1px solid #00f5d4;
-      background: rgba(0, 245, 212, 0.14);
-      color: #00f5d4;
+      border: 1px solid #ff758f;
+      background: rgba(255, 77, 109, 0.14);
+      color: #ffb3c1;
       cursor: pointer;
       font-weight: 900;
     }
 
     #dangerToggle {
-      border: 1px solid #ff006e;
-      background: rgba(255, 0, 110, 0.16);
-      color: #ff758f;
+      border: 1px solid #ff2a55;
+      background: rgba(255, 42, 85, 0.18);
+      color: #ff8fa3;
       cursor: pointer;
       font-weight: 900;
     }
 
     #dangerToggle.on {
-      background: #ff006e;
+      background: #d90429;
       color: #fff;
     }
 
     #statusMsg {
       width: 100%;
       text-align: center;
-      color: #ffd166;
+      color: #ffb3c1;
       font-size: 10px;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -297,11 +312,11 @@
       z-index: 80;
       width: 270px;
       max-width: calc(100vw - 24px);
-      background: rgba(20, 15, 30, 0.97);
-      border: 2px solid #00f5d4;
+      background: rgba(16, 6, 10, 0.98);
+      border: 2px solid #c9184a;
       border-radius: 14px;
       padding: 14px;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.65);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.8);
       font-size: 12px;
     }
 
@@ -311,13 +326,13 @@
       align-items: center;
       margin-bottom: 10px;
       font-weight: 900;
-      color: #00f5d4;
+      color: #ff758f;
     }
 
     .panel-close {
-      background: #2b213b;
+      background: #2b0d15;
       color: #fff;
-      border: 1px solid #59417a;
+      border: 1px solid #7a1c30;
       border-radius: 6px;
       padding: 2px 7px;
       cursor: pointer;
@@ -332,13 +347,13 @@
       display: flex;
       justify-content: space-between;
       margin-bottom: 4px;
-      color: #dee2e6;
+      color: #ebd8dc;
       font-weight: 700;
     }
 
     .ctrl-row input[type="range"] {
       width: 100%;
-      accent-color: #00f5d4;
+      accent-color: #ff4d6d;
       cursor: pointer;
     }
 
@@ -352,8 +367,8 @@
       flex: 1;
       padding: 7px 8px;
       border-radius: 8px;
-      border: 1px solid #59417a;
-      background: #231b30;
+      border: 1px solid #7a1c30;
+      background: #220a10;
       color: #fff;
       font-size: 11px;
       font-weight: 800;
@@ -361,20 +376,21 @@
     }
 
     .panel-btn.danger-btn {
-      border-color: #ff006e;
-      color: #ff758f;
+      border-color: #ff2a55;
+      color: #ff8fa3;
     }
 
     .stage-wrap {
       position: relative;
       width: 100%;
-      max-width: 1140px;
+      max-width: 1240px;
       flex: 0 1 auto;
       min-height: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       margin: auto 0;
+      z-index: 10;
       transition: transform 0.25s ease;
     }
 
@@ -398,8 +414,9 @@
       max-width: 100%;
       max-height: 100%;
       aspect-ratio: 16 / 9;
-      background: #1a1325;
-      border: 2.5px solid #4a3566;
+      background: #0b0508;
+      border: 2px solid #6e1726;
+      box-shadow: 0 0 28px rgba(140, 12, 30, 0.28);
       border-radius: 12px;
       display: block;
     }
@@ -411,20 +428,22 @@
       font-size: 10px;
       font-weight: 800;
       letter-spacing: 0.8px;
-      color: rgba(255, 255, 255, 0.45);
+      color: rgba(255, 200, 210, 0.42);
       pointer-events: none;
     }
 
     .controls {
       flex-shrink: 0;
       width: 100%;
-      max-width: 1140px;
+      max-width: 1240px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 4px 4px 12px;
-      z-index: 20;
+      padding: 4px 4px 16px;
+      margin-bottom: 10px;
+      position: relative;
+      z-index: 50;
     }
 
     .controls.hidden {
@@ -437,13 +456,13 @@
     }
 
     .btn {
-      width: var(--ctrl-size);
-      height: calc(var(--ctrl-size) * 0.82);
-      min-height: 40px;
+      width: min(var(--ctrl-size), 76px);
+      height: calc(min(var(--ctrl-size), 76px) * 0.8);
+      min-height: 38px;
       border-radius: 13px;
-      border: 2px solid #59417a;
-      background: #1d1629;
-      color: #fff;
+      border: 2px solid #7a1c30;
+      background: rgba(24, 8, 12, 0.94);
+      color: #f8e5ea;
       font-size: 18px;
       font-weight: 900;
       cursor: pointer;
@@ -452,25 +471,60 @@
     }
 
     .btn:active {
-      background: #ff006e;
-      border-color: #ffbe0b;
+      background: #c9184a;
+      border-color: #ffb703;
       transform: scale(0.94);
     }
 
     .btn.jump {
-      width: calc(var(--ctrl-size) * 1.3);
-      background: #2b193d;
-      border-color: #ffbe0b;
-      color: #ffbe0b;
+      width: calc(min(var(--ctrl-size), 76px) * 1.28);
+      background: #2b0b14;
+      border-color: #ffb703;
+      color: #ffd166;
       font-size: 14px;
     }
 
     .btn.rst {
-      width: calc(var(--ctrl-size) * 0.72);
-      height: calc(var(--ctrl-size) * 0.72);
+      width: calc(min(var(--ctrl-size), 76px) * 0.72);
+      height: calc(min(var(--ctrl-size), 76px) * 0.72);
       min-width: 38px;
       min-height: 38px;
       font-size: 16px;
+    }
+
+    /* LANDSCAPE / ROTATED PHONE OPTIMIZATION */
+    @media (orientation: landscape) and (max-height: 540px) {
+      body {
+        padding: 4px 10px calc(6px + env(safe-area-inset-bottom));
+        gap: 4px;
+      }
+      .hud {
+        padding: 3px 8px;
+        font-size: 10px;
+      }
+      #statusMsg {
+        display: none;
+      }
+      .controls {
+        padding: 2px 6px 4px;
+        margin-bottom: 0;
+      }
+      .btn {
+        width: min(var(--ctrl-size), 54px);
+        height: calc(min(var(--ctrl-size), 54px) * 0.76);
+        min-height: 34px;
+        font-size: 16px;
+      }
+      .btn.jump {
+        width: calc(min(var(--ctrl-size), 54px) * 1.25);
+        font-size: 13px;
+      }
+      .btn.rst {
+        width: calc(min(var(--ctrl-size), 54px) * 0.68);
+        height: calc(min(var(--ctrl-size), 54px) * 0.68);
+        min-width: 34px;
+        min-height: 34px;
+      }
     }
   </style>
 </head>
@@ -478,27 +532,27 @@
 
   <div id="introScreen">
     <div class="intro-box">
-      <div class="tag">20 MIND-MELTING LEVELS • INSTANT DOOR</div>
+      <div class="tag">20 NIGHTMARE LEVELS • HORROR EDITION</div>
       <div class="stylish-title">MIND MELT: 1S</div>
       <div class="dev-showcase">
         <div class="dev-label">Developer</div>
         <div class="dev-name">ABHIJEET OJHA</div>
       </div>
       <p class="desc">
-        Reverse controls, gravity flips, fake traps aur mind-games se bachkar
-        <b>green door</b> mein enter karo.
+        Phone rotate karke kisi bhi angle mein khelo — andhere, traps, gravity flips aur fake doors se bachkar
+        <b>green exit door</b> mein enter karo.
       </p>
       <div class="mode-row">
         <button id="modeNormal" type="button" class="mode-btn normal active" onclick="setDangerMode(false)">CHAOS NORMAL</button>
         <button id="modeDanger" type="button" class="mode-btn danger" onclick="setDangerMode(true)">☠ DANGER MODE</button>
       </div>
-      <button id="enterGameBtn" type="button" class="start-cta" onclick="startGame()">▶ MELT MY MIND</button>
+      <button id="enterGameBtn" type="button" class="start-cta" onclick="startGame()">▶ ENTER THE NIGHTMARE</button>
     </div>
   </div>
 
   <div id="winScreen" class="hidden">
     <div class="intro-box">
-      <div class="tag">MIND SURVIVED ALL 20 LEVELS</div>
+      <div class="tag">SURVIVED ALL 20 NIGHTMARE LEVELS</div>
       <div class="stylish-title">MIND MELT: 1S</div>
       <div class="dev-name">ABHIJEET OJHA</div>
       <p id="winSummary" class="desc" style="margin-top:12px;">Score: 0 | Best: 0 | Deaths: 0</p>
@@ -513,7 +567,7 @@
     <button id="ctrlToggleBtn" type="button" class="pill">🎛 CTRL</button>
     <button id="dangerToggle" type="button" class="pill" onclick="setDangerMode(!dangerMode)">☠ DANGER: OFF</button>
     <div id="deathPill" class="pill">💀 0</div>
-    <div id="statusMsg">Green door open hai! Hidden traps se bachkar enter karo.</div>
+    <div id="statusMsg">Andhere mein aage badho! Green door tak pahuncho.</div>
   </div>
 
   <div id="ctrlPanel" class="hidden">
@@ -533,8 +587,8 @@
     </div>
 
     <div class="ctrl-row">
-      <label><span>Button Size</span><span id="sizeVal">52px</span></label>
-      <input id="sizeRange" type="range" min="40" max="84" step="2" value="52" />
+      <label><span>Button Size</span><span id="sizeVal">56px</span></label>
+      <input id="sizeRange" type="range" min="40" max="76" step="2" value="56" />
     </div>
 
     <div class="panel-actions">
@@ -599,14 +653,14 @@
     const VIEW_W = canvas.width;
     const VIEW_H = canvas.height;
     const WORLD_WIDTH = 3000;
-    const BEST_KEY = "mind_melt_1s_best_score_v4";
-    const CTRL_KEY = "mind_melt_1s_ctrl_cfg_v4";
+    const BEST_KEY = "mind_melt_1s_horror_best_v1";
+    const CTRL_KEY = "mind_melt_1s_horror_ctrl_v1";
 
     const DEFAULT_CTRL = {
       hidden: false,
       speed: 4.5,
       jump: 11.8,
-      size: 52
+      size: 56
     };
 
     let ctrlCfg = { ...DEFAULT_CTRL };
@@ -616,19 +670,46 @@
     } catch (_) {}
 
     function applyCtrlCfg() {
-      document.documentElement.style.setProperty("--ctrl-size", `${ctrlCfg.size}px`);
+      const clampedSize = Math.max(40, Math.min(76, Number(ctrlCfg.size) || 56));
+      ctrlCfg.size = clampedSize;
+      document.documentElement.style.setProperty("--ctrl-size", `${clampedSize}px`);
       controlsBar.classList.toggle("hidden", !!ctrlCfg.hidden);
       hideControlsBtn.textContent = ctrlCfg.hidden ? "👁 SHOW BUTTONS" : "🙈 HIDE BUTTONS";
       speedRange.value = ctrlCfg.speed;
       jumpRange.value = ctrlCfg.jump;
-      sizeRange.value = ctrlCfg.size;
+      sizeRange.value = clampedSize;
       speedVal.textContent = Number(ctrlCfg.speed).toFixed(1);
       jumpVal.textContent = Number(ctrlCfg.jump).toFixed(1);
-      sizeVal.textContent = `${ctrlCfg.size}px`;
+      sizeVal.textContent = `${clampedSize}px`;
       try { localStorage.setItem(CTRL_KEY, JSON.stringify(ctrlCfg)); } catch (_) {}
     }
 
     applyCtrlCfg();
+
+    // ROTATION / ORIENTATION SYNC
+    function syncOrientationLayout() {
+      const isLandscape = window.innerWidth > window.innerHeight;
+      if (gameStarted && !state.dead && !state.levelWon) {
+        statusMsg.textContent = isLandscape
+          ? "Landscape mode active — wide horror view on!"
+          : "Portrait mode active — rotate phone anytime for wide view!";
+      }
+    }
+
+    window.addEventListener("resize", syncOrientationLayout);
+    window.addEventListener("orientationchange", () => {
+      setTimeout(syncOrientationLayout, 120);
+    });
+
+    // HORROR AMBIENT PARTICLES (ASH / EMBERS)
+    const horrorParticles = Array.from({ length: 42 }, (_, i) => ({
+      x: (i * 73) % VIEW_W,
+      y: (i * 47) % VIEW_H,
+      r: 1.2 + (i % 3) * 0.9,
+      vy: 14 + (i % 5) * 7,
+      vx: ((i % 2 === 0 ? 1 : -1) * (4 + (i % 4) * 3)),
+      alpha: 0.2 + (i % 5) * 0.1
+    }));
 
     let gameStarted = false;
     let dangerMode = false;
@@ -695,6 +776,7 @@
       deathPill.textContent = "💀 0";
       syncHighScore();
       buildLevel(0, false);
+      syncOrientationLayout();
     };
 
     window.restartFullGame = function () {
@@ -710,7 +792,7 @@
     };
 
     let audioCtx = null;
-    function beep(freq, type, dur, vol = 0.12) {
+    function beep(freq, type, dur, vol = 0.11) {
       if (!audioCtx) {
         const AC = window.AudioContext || window.webkitAudioContext;
         if (AC) audioCtx = new AC();
@@ -730,12 +812,12 @@
       } catch (_) {}
     }
 
-    const sfxJump = () => beep(420, "square", 0.1, 0.08);
-    const sfxCoin = () => { beep(740, "sine", 0.08, 0.12); setTimeout(() => beep(1046, "sine", 0.11, 0.12), 60); };
-    const sfxCheckpoint = () => { beep(523, "triangle", 0.09, 0.13); setTimeout(() => beep(659, "triangle", 0.09, 0.13), 75); setTimeout(() => beep(784, "triangle", 0.14, 0.14), 150); };
-    const sfxTwist = () => { beep(190, "sawtooth", 0.14, 0.12); setTimeout(() => beep(120, "sawtooth", 0.14, 0.12), 70); };
-    const sfxDeath = () => { beep(110, "sawtooth", 0.28, 0.18); setTimeout(() => beep(65, "square", 0.25, 0.16), 110); };
-    const sfxEnter = () => { beep(440, "sine", 0.1, 0.15); setTimeout(() => beep(660, "sine", 0.12, 0.15), 90); setTimeout(() => beep(990, "sine", 0.2, 0.16), 180); };
+    const sfxJump = () => beep(260, "triangle", 0.11, 0.08);
+    const sfxCoin = () => { beep(520, "sine", 0.08, 0.1); setTimeout(() => beep(780, "sine", 0.11, 0.1), 60); };
+    const sfxCheckpoint = () => { beep(330, "sawtooth", 0.09, 0.09); setTimeout(() => beep(440, "sawtooth", 0.12, 0.1), 75); };
+    const sfxTwist = () => { beep(125, "sawtooth", 0.18, 0.12); setTimeout(() => beep(78, "square", 0.18, 0.12), 85); };
+    const sfxDeath = () => { beep(85, "sawtooth", 0.3, 0.18); setTimeout(() => beep(48, "square", 0.28, 0.16), 110); };
+    const sfxEnter = () => { beep(392, "sine", 0.1, 0.13); setTimeout(() => beep(587, "sine", 0.12, 0.13), 90); setTimeout(() => beep(880, "sine", 0.2, 0.14), 180); };
 
     function addScore(pts, x, y, label = "") {
       const mult = (state.reverse || state.flipped || state.gravity === -1 || dangerMode) ? 2 : 1;
@@ -747,7 +829,7 @@
         y,
         text: label || `+${gained}${mult > 1 ? " (2x)" : ""}`,
         life: 0.9,
-        color: mult > 1 ? "#ffbe0b" : "#00f5d4"
+        color: mult > 1 ? "#ffb703" : "#ff758f"
       });
     }
 
@@ -821,7 +903,7 @@
 
       camX = Math.max(0, Math.min(WORLD_WIDTH - VIEW_W, state.player.x - VIEW_W * 0.3));
       lvlPill.textContent = `LVL ${lvlNum}/${TOTAL_LEVELS}`;
-      statusMsg.textContent = `Level ${lvlNum}: Green door tak pahuncho! Fake door aur traps se bachna.`;
+      statusMsg.textContent = `Level ${lvlNum}: Andhere mein bachkar green door tak pahuncho.`;
     }
 
     function killPlayer(reason = "Trap hit!") {
@@ -856,7 +938,7 @@
         state.flipped = !state.flipped;
         stageWrap.classList.toggle("flip", state.flipped);
         sfxTwist();
-        statusMsg.textContent = state.flipped ? "🔄 SCREEN FLIPPED! Mind melt!" : "Screen seedha ho gaya!";
+        statusMsg.textContent = state.flipped ? "🔄 SCREEN FLIPPED! Nightmare twist!" : "Screen seedha ho gaya!";
       } else if (pattern === 3 && currentLevel >= 3) {
         state.gravity = state.gravity === 1 ? -1 : 1;
         sfxTwist();
@@ -866,6 +948,17 @@
 
     function update(dt) {
       animClock += dt;
+
+      for (const pt of horrorParticles) {
+        pt.y -= pt.vy * dt;
+        pt.x += (pt.vx + Math.sin(animClock * 1.4 + pt.y * 0.02) * 8) * dt;
+        if (pt.y < -10) {
+          pt.y = VIEW_H + 10;
+          pt.x = (pt.x + VIEW_W) % VIEW_W;
+        }
+        if (pt.x < -10) pt.x = VIEW_W + 10;
+        if (pt.x > VIEW_W + 10) pt.x = -10;
+      }
 
       for (let i = state.popups.length - 1; i >= 0; i--) {
         const p = state.popups[i];
@@ -963,7 +1056,7 @@
       }
 
       if (p.y > VIEW_H + 80 || p.y < -120) {
-        killPlayer("Pit mein gir gaye!");
+        killPlayer("Abyss mein gir gaye!");
         return;
       }
 
@@ -977,14 +1070,14 @@
           sp.hidden = false;
         }
         if (!sp.hidden && rectsOverlap(p, sp)) {
-          killPlayer("Spike trap lag gaya!");
+          killPlayer("Blood spike trap lag gaya!");
           return;
         }
       }
 
       for (const hz of state.hazards) {
         if (rectsOverlap(p, hz)) {
-          killPlayer("Patrolling hazard se takra gaye!");
+          killPlayer("Shadow stalker se takra gaye!");
           return;
         }
       }
@@ -1037,11 +1130,36 @@
 
     function draw() {
       ctx.clearRect(0, 0, VIEW_W, VIEW_H);
+
+      // HORROR BACKDROP GRADIENT & DISTANT RUINS SILHOUETTES
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, VIEW_H);
+      bgGrad.addColorStop(0, "#070204");
+      bgGrad.addColorStop(0.55, "#17060b");
+      bgGrad.addColorStop(1, "#050102");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
+
+      // FLICKERING CRIMSON MOON / RIFT IN SKY
+      const moonPulse = 0.85 + Math.sin(animClock * 1.9) * 0.12;
+      ctx.save();
+      ctx.fillStyle = `rgba(190, 18, 42, ${0.14 * moonPulse})`;
+      ctx.beginPath();
+      ctx.arc(VIEW_W * 0.72, 125, 68, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = `rgba(255, 55, 85, ${0.22 * moonPulse})`;
+      ctx.beginPath();
+      ctx.arc(VIEW_W * 0.72, 125, 42, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
       ctx.save();
       ctx.translate(-camX, 0);
 
-      for (let gx = 0; gx < WORLD_WIDTH; gx += 120) {
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.03)";
+      // PARALLAX HORROR PILLARS / BARS
+      for (let gx = 0; gx < WORLD_WIDTH; gx += 160) {
+        ctx.fillStyle = "rgba(70, 8, 18, 0.22)";
+        ctx.fillRect(gx + 40, 38, 18, VIEW_H - 150);
+        ctx.strokeStyle = "rgba(255, 60, 90, 0.05)";
         ctx.lineWidth = 1;
         ctx.beginPath();
         ctx.moveTo(gx, 0);
@@ -1049,16 +1167,18 @@
         ctx.stroke();
       }
 
+      // PLATFORMS
       for (const plat of state.platforms) {
-        ctx.fillStyle = plat.type === "moving" ? "#3a2359" : "#2b1f3d";
+        ctx.fillStyle = plat.type === "moving" ? "#2e0b16" : "#1c0910";
         ctx.fillRect(plat.x, plat.y, plat.w, plat.h);
-        ctx.strokeStyle = plat.type === "moving" ? "#00f5d4" : "#6c4b99";
+        ctx.strokeStyle = plat.type === "moving" ? "#ff4d6d" : "#6e1726";
         ctx.lineWidth = 2;
         ctx.strokeRect(plat.x, plat.y, plat.w, plat.h);
       }
 
+      // CHECKPOINTS (CRIMSON LANTERNS)
       for (const cp of state.checkpoints) {
-        ctx.fillStyle = cp.reached ? "#00f5d4" : "#6c757d";
+        ctx.fillStyle = cp.reached ? "#ffb703" : "#59222c";
         ctx.fillRect(cp.x, cp.y, 6, cp.h);
         ctx.beginPath();
         ctx.moveTo(cp.x + 6, cp.y);
@@ -1068,14 +1188,16 @@
         ctx.fill();
       }
 
+      // FAKE DOORS
       for (const fd of state.fakeDoors) {
-        ctx.fillStyle = "#2ecc71";
+        ctx.fillStyle = "#1f7a4c";
         ctx.fillRect(fd.x, fd.y, fd.w, fd.h);
-        ctx.strokeStyle = "#a8ff78";
+        ctx.strokeStyle = "#52b788";
         ctx.lineWidth = 2;
         ctx.strokeRect(fd.x, fd.y, fd.w, fd.h);
       }
 
+      // REAL EXIT DOOR
       ctx.fillStyle = "#06d6a0";
       ctx.fillRect(state.door.x, state.door.y, state.door.w, state.door.h);
       ctx.strokeStyle = "#b8f2e6";
@@ -1086,17 +1208,19 @@
       ctx.arc(state.door.x + state.door.w - 9, state.door.y + state.door.h / 2, 4, 0, Math.PI * 2);
       ctx.fill();
 
+      // SOUL ORBS / COINS
       for (const c of state.coins) {
         if (c.collected) continue;
-        ctx.fillStyle = "#ffbe0b";
+        ctx.fillStyle = "#ffb703";
         ctx.beginPath();
         ctx.arc(c.x, c.y + Math.sin(animClock * 5 + c.x) * 3, c.r, 0, Math.PI * 2);
         ctx.fill();
       }
 
+      // BLOOD SPIKES
       for (const sp of state.spikes) {
         if (sp.hidden) continue;
-        ctx.fillStyle = "#ff006e";
+        ctx.fillStyle = "#e60026";
         const teeth = 3;
         const step = sp.w / teeth;
         for (let i = 0; i < teeth; i++) {
@@ -1109,25 +1233,33 @@
         }
       }
 
+      // SHADOW STALKERS / HAZARDS WITH GLOWING EYES
       for (const hz of state.hazards) {
-        ctx.fillStyle = "#fb5607";
+        ctx.fillStyle = "#9b111e";
         ctx.beginPath();
         ctx.arc(hz.x + hz.w / 2, hz.y + hz.h / 2, hz.w / 2, 0, Math.PI * 2);
         ctx.fill();
+        ctx.fillStyle = "#ffccd5";
+        ctx.fillRect(hz.x + 6, hz.y + 9, 4, 4);
+        ctx.fillRect(hz.x + hz.w - 10, hz.y + 9, 4, 4);
       }
 
+      // PLAYER & TRAIL
       const p = state.player;
       for (const tr of p.trail) {
-        ctx.fillStyle = `rgba(0, 245, 212, ${tr.alpha * 0.35})`;
+        ctx.fillStyle = `rgba(255, 77, 109, ${tr.alpha * 0.32})`;
         ctx.fillRect(tr.x - 10, tr.y - 12, 20, 24);
       }
 
       ctx.save();
       ctx.translate(p.x + p.w / 2, p.y + p.h / 2);
       ctx.rotate(p.tilt);
-      ctx.fillStyle = "#00f5d4";
+      ctx.fillStyle = "#f8f9fa";
       ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-      ctx.fillStyle = "#07050a";
+      ctx.strokeStyle = "#ff2a55";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.fillStyle = "#800f2f";
       ctx.fillRect(-6, -8, 4, 5);
       ctx.fillRect(3, -8, 4, 5);
       ctx.restore();
@@ -1141,6 +1273,23 @@
       }
 
       ctx.restore();
+
+      // FLOATING ASH / EMBERS IN SCREEN SPACE
+      for (const pt of horrorParticles) {
+        ctx.fillStyle = `rgba(255, 110, 130, ${pt.alpha})`;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // SUBTLE LANTERN GLOW AROUND PLAYER
+      const glowX = (p.x - camX) + p.w / 2;
+      const glowY = p.y + p.h / 2;
+      const lightGrad = ctx.createRadialGradient(glowX, glowY, 16, glowX, glowY, 220);
+      lightGrad.addColorStop(0, "rgba(255, 190, 140, 0.05)");
+      lightGrad.addColorStop(1, "rgba(0, 0, 0, 0.52)");
+      ctx.fillStyle = lightGrad;
+      ctx.fillRect(0, 0, VIEW_W, VIEW_H);
     }
 
     function loop(now) {
